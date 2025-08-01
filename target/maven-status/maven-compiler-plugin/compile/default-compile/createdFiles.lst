@@ -1,0 +1,16 @@
+com\todoapp\exception\TodoException$UnauthorizedTodoAccessException.class
+com\todoapp\config\DataInitializer.class
+com\todoapp\controller\AuthController.class
+com\todoapp\controller\HomeController.class
+com\todoapp\repository\UserRepository.class
+com\todoapp\model\Todo.class
+com\todoapp\exception\TodoException$TodoNotFoundException.class
+com\todoapp\model\User.class
+com\todoapp\security\CustomUserDetailsService.class
+com\todoapp\exception\TodoException.class
+com\todoapp\TodoApplication.class
+com\todoapp\controller\TodoController.class
+com\todoapp\security\SecurityConfig.class
+com\todoapp\repository\TodoRepository.class
+com\todoapp\service\UserService.class
+com\todoapp\service\TodoService.class

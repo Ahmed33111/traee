@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modifier une Catégorie - Todo App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Modifier une Catégorie</h1>
+            <div class="user-info" sec:authorize="isAuthenticated()">
+                <span>Bienvenue, <span sec:authentication="name">Utilisateur</span></span>
+                <form th:action="@{/logout}" method="post" class="logout-form">
+                    <button type="submit" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Déconnexion</button>
+                </form>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a th:href="@{/}" class="nav-link"><i class="fas fa-home"></i> Accueil</a></li>
+                    <li><a th:href="@{/categories}" class="nav-link"><i class="fas fa-tags"></i> Catégories</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <!-- Formulaire d'édition de catégorie -->
+        <div class="category-form-container">
+            <h2>Modifier la catégorie</h2>
+            <form th:action="@{/categories/{id}(id=${category.id})}" th:object="${category}" method="post" class="category-form">
+                <div class="form-group">
+                    <label for="name">Nom:</label>
+                    <input type="text" id="name" th:field="*{name}" required>
+                    <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="error-message"></span>
+                </div>
+                <div class="form-group">
+                    <label for="description">Description:</label>
+                    <textarea id="description" th:field="*{description}" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="color">Couleur:</label>
+                    <input type="color" id="color" th:field="*{color}">
+                </div>
+                <div class="form-actions">
+                    <a th:href="@{/categories}" class="btn secondary-btn"><i class="fas fa-arrow-left"></i> Annuler</a>
+                    <button type="submit" class="btn primary-btn"><i class="fas fa-save"></i> Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script th:src="@{/js/app.js}"></script>
+</body>
+</html>

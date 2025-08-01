@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Catégories - Todo App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Gestion des Catégories</h1>
+            <div class="user-info" sec:authorize="isAuthenticated()">
+                <span>Bienvenue, <span sec:authentication="name">Utilisateur</span></span>
+                <form th:action="@{/logout}" method="post" class="logout-form">
+                    <button type="submit" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Déconnexion</button>
+                </form>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a th:href="@{/}" class="nav-link"><i class="fas fa-home"></i> Accueil</a></li>
+                    <li><a th:href="@{/categories}" class="nav-link active"><i class="fas fa-tags"></i> Catégories</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <!-- Messages d'alerte -->
+        <div th:if="${successMessage}" class="alert success">
+            <span th:text="${successMessage}"></span>
+            <span class="close-btn">&times;</span>
+        </div>
+        <div th:if="${errorMessage}" class="alert error">
+            <span th:text="${errorMessage}"></span>
+            <span class="close-btn">&times;</span>
+        </div>
+        
+        <!-- Formulaire d'ajout de catégorie -->
+        <div class="category-form-container">
+            <h2>Ajouter une nouvelle catégorie</h2>
+            <form th:action="@{/categories}" th:object="${newCategory}" method="post" class="category-form">
+                <div class="form-group">
+                    <label for="name">Nom:</label>
+                    <input type="text" id="name" th:field="*{name}" required>
+                    <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="error-message"></span>
+                </div>
+                <div class="form-group">
+                    <label for="description">Description:</label>
+                    <textarea id="description" th:field="*{description}" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="color">Couleur:</label>
+                    <input type="color" id="color" th:field="*{color}" value="#3498db">
+                </div>
+                <button type="submit" class="btn primary-btn"><i class="fas fa-plus"></i> Ajouter</button>
+            </form>
+        </div>
+        
+        <!-- Liste des catégories -->
+        <div class="categories-list">
+            <h2>Vos catégories</h2>
+            <div th:if="${categories.empty}" class="empty-state">
+                <p>Vous n'avez pas encore créé de catégories.</p>
+            </div>
+            <div th:unless="${categories.empty}" class="category-cards">
+                <div th:each="category : ${categories}" class="category-card" th:style="'border-left: 5px solid ' + ${category.color}">
+                    <div class="category-header">
+                        <h3 th:text="${category.name}">Nom de la catégorie</h3>
+                        <div class="category-actions">
+                            <a th:href="@{/categories/{id}/edit(id=${category.id})}" class="btn edit-btn" title="Modifier">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <form th:action="@{/categories/{id}/delete(id=${category.id})}" method="post" class="inline-form">
+                                <button type="submit" class="btn delete-btn" title="Supprimer" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette catégorie?')">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    <p class="category-description" th:text="${category.description ?: 'Aucune description'}">Description de la catégorie</p>
+                    <div class="category-color">
+                        <span class="color-preview" th:style="'background-color: ' + ${category.color}"></span>
+                        <span th:text="${category.color}"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script th:src="@{/js/app.js}"></script>
+</body>
+</html>
